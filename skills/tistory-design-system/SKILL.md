@@ -9,8 +9,8 @@ Convert a finalized blog Markdown (`.md`) file—or style an existing semantic H
 
 ## 1. Prerequisites & Single Design Source
 
-- Read `AGENTS.md` and `INDEX.md`. Require the input `.md` (from `create-blog-post`) or `.html` path; if missing, ask for it.
-- Read `.agents/skills/tistory-design-system/assets/design-preview.html` and extract **only** the CSS rules inside its `<style>` element verbatim. Do not invent new CSS rules, inline styles, or reference any external stylesheets. If `design-preview.html` or its `<style>` block is missing, stop and report the error.
+- Read `AGENTS.md` and `INDEX.md` when present and follow applicable project instructions. If either is absent, use the defaults in this skill: `post/<html파일명>.html` for output and `resource/<html파일명>/` for images; create output directories as needed. Require an input `.md` or `.html` path and enough information to determine the output name and post type; ask for essential information that cannot be inferred. Use a Notion page count of 1 when none is supplied or inferable.
+- Resolve `assets/design-preview.html` relative to the directory containing this `SKILL.md`, regardless of the working directory or installation location, and extract **only** the CSS rules inside its `<style>` element verbatim. Do not modify or substitute the design source, invent CSS rules, add inline styles, or reference external stylesheets. If `design-preview.html` or its `<style>` block is missing, stop and report the error.
 
 ## 2. Semantic HTML Mapping Rules
 
@@ -46,9 +46,9 @@ Preserve the finalized article's exact meaning, prose, order, links, and code wh
 ## 3. Output & Mandatory Verification
 
 - Save the designed HTML to `post/<html파일명>.html` (or the user-specified path). Leave source `.md` files and `design-preview.html` unchanged.
-- Run the automated validator with the right post type and Notion page count:
+- Run the bundled `scripts/validate_html.py` resolved relative to this `SKILL.md` with the right post type and Notion page count. Run from the project root so the default `resource/` is used, or supply `--resource-dir` with the image resource directory:
   ```bash
-  python3 tests/validate_html.py post/<html파일명>.html --type <concept|tutorial> --notion-pages <N>
+  python3 "<skill-dir>/scripts/validate_html.py" "post/<html파일명>.html" --type <concept|tutorial> --notion-pages <N>
   ```
   Fix any failure before delivery.
 - Inspect local rendering at both **desktop (`1280px`)** and **mobile (`390px`)** widths, verifying heading hierarchy, TOC card, paragraph rhythm, `<figure>`/`<figcaption>` upload-guidance box framing (with no `<img>` tags), horizontal scrolling of tables and code blocks, and `.ad-box` alignment.

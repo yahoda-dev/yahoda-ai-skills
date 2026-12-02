@@ -5,7 +5,7 @@ description: 지정한 마크다운(.md) 파일을 독자가 끝까지 자연스
 
 # Create Blog Post
 
-Read `AGENTS.md` and `INDEX.md` first. Use the local source Markdown (`.md`) produced by `pull-notion-content` (or prepared in `source/`) as the primary input. If the source path is missing, ask for it. Read the entire source before outlining the post. Do not revisit Notion as a substitute for the source Markdown. Identify how many Notion pages the input represents and whether the post is a **concept/review (`concept`)** or **hands-on tutorial (`tutorial`)**.
+Read `AGENTS.md` and `INDEX.md` when present and follow applicable project instructions. If either is absent, use the defaults stated in this skill, including `source/<주제>-post.md` for output and `resource/<html파일명>/` for images; create output directories as needed. Require the source path and enough information to determine output names, post type, and Notion page count; ask for essential information that cannot be inferred. For web-only material use a page count of 1 for the length baseline. Use the local source Markdown (`.md`) produced by `pull-notion-content` (or prepared in `source/`) as the primary input. Read the entire source before outlining the post. Do not revisit Notion as a substitute for the source Markdown. Identify how many Notion pages the input represents and whether the post is a **concept/review (`concept`)** or **hands-on tutorial (`tutorial`)**.
 
 Work through the following steps in order:
 
@@ -16,7 +16,7 @@ Work through the following steps in order:
   - **Title (`# Title`)**: One clear, engaging sentence summarizing the value for the reader.
   - **Opening (3–4 lines)**: Open with the reader's pain point or question, then state in one sentence what this post solves or covers.
   - **Table of Contents (optional)**: For posts with 4+ sections or multi-step workflows, add a short `목차` list right after the opening.
-  - **Sections (`##`)**: Select 3–6 section headings (up to +2 per extra Notion page when needed). Follow `AGENTS.md`: under 20 characters, no `:`, concrete noun/adverb phrases or concise curiosity-sparking questions. Use `###` actively inside long or multi-step sections.
+  - **Sections (`##`)**: Select 3–6 section headings (up to +2 per extra Notion page when needed). By default use at most 20 characters, no `:`, concrete noun/adverb phrases or concise curiosity-sparking questions. Use `###` actively inside long or multi-step sections.
   - **Closing**: End with a concise takeaway (3-line summary, checklist, or next step). Never end abruptly on a screenshot or bare reference link.
 
 ## 2. Accuracy & Supplementation Gate
@@ -41,13 +41,13 @@ Write clean GitHub Flavored Markdown (GFM) that reads like an editorial tech blo
 
 ## 4. Curating Images & Saving Output
 
-- Follow the `AGENTS.md` image limits (`concept`: 1–4 images; `tutorial`: 1–10 curated key screenshots) and `INDEX.md` storage path (`resource/<html파일명>/`). Preserve filenames of user-provided/Notion images.
+- Use the default image limits (`concept`: 1–4 images; `tutorial`: 1–10 curated key screenshots) and storage path (`resource/<html파일명>/`). Preserve filenames of user-provided/Notion images.
 - At each selected image position, never write raw `<img>` HTML tags. Add an HTML comment with the exact filename followed by standard Markdown image syntax (for saved local assets) or a clear caption note:
   ```markdown
   <!-- 이미지 삽입: Oracle-Cloud-Free_21.png -->
   ![VM.Standard.A1.Flex 상시 무료 적격 셰이프 선택 화면](../resource/20261130_oracle-cloud-free/Oracle-Cloud-Free_21.png)
   ```
   (Because final Tistory HTML forbids `<img>` tags and images are uploaded directly in Tistory using its `[##_Image|...|CDM|1.3|{...}_##]` macro format, `tistory-design-system` will convert every image reference here into an `<img>`-free `<figure><figcaption>이미지 삽입 안내 — 파일명.확장자: 설명</figcaption></figure>` block using the alt text or caption note.)
-- Check the target text length in `AGENTS.md` (3,000–5,000 characters with spaces; +1,000 upper bound per extra Notion page).
+- Check the default target text length (3,000–5,000 characters with spaces; +1,000 upper bound per extra Notion page).
 - Preserve the raw source `.md` file; save the finished blog Markdown as `source/<주제>-post.md` (or the requested path).
 - Do not embed CSS or final Tistory HTML styling in this skill. Hand the finalized Markdown path (along with post type `concept`/`tutorial` and Notion page count) to `tistory-design-system`.
