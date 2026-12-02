@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>티스토리 블로그 단일 디자인 프리뷰</title>
+</head>
+<body>
+<!-- 티스토리 제목: 티스토리 블로그 단일 디자인 프리뷰 -->
+<h1 id="post-title">티스토리 블로그 단일 디자인 프리뷰</h1>
+<style>
+/* 로컬 미리보기용 상단 제목 (티스토리 HTML 붙여넣기 시 제외 가능) */
+#post-title {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 32px auto 20px;
+  padding: 0 20px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  word-break: keep-all;
+}
+
+/* 본문 컨테이너: 가독성 최적 폭 및 기본 타이포그래피 */
+.post-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 20px 56px;
+  color: #24292f;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.82;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.post-content *,
+.post-content *::before,
+.post-content *::after {
+  box-sizing: border-box;
+}
+
+/* 대제목 (섹션 구분) */
+.post-content h2 {
+  margin: 52px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #e2e8f0;
+  font-size: 1.46rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.post-content h2:first-child {
+  margin-top: 24px;
+}
+
+/* 중제목 (하위 단계·소주제) */
+.post-content h3 {
+  margin: 34px 0 12px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: #1e293b;
+}
+
+/* 일반 문단 */
+.post-content p {
+  margin: 0 0 18px;
+}
+
+/* 굵은 글씨, 취소선 & 링크 */
+.post-content strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.post-content em {
+  font-style: italic;
+  color: #334155;
+}
+
+.post-content del {
+  color: #94a3b8;
+}
+
+.post-content a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 78, 216, 0.38);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.post-content a:hover {
+  color: #1e40af;
+  text-decoration-color: #1e40af;
+}
+
+/* 목차 영역 (<nav>) */
+.post-content nav {
+  margin: 28px 0 36px;
+  padding: 18px 22px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.post-content nav p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: #475569;
+}
+
+.post-content nav ul,
+.post-content nav ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.post-content nav li {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.post-content nav li:last-child {
+  margin-bottom: 0;
+}
+
+.post-content nav a {
+  color: #334155;
+  text-decoration: none;
+}
+
+.post-content nav a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* 목록 (불릿·번호 리스트) */
+.post-content ul,
+.post-content ol {
+  margin: 0 0 22px;
+  padding-left: 24px;
+}
+
+.post-content li {
+  margin-bottom: 8px;
+}
+
+.post-content li::marker {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.post-content li > ul,
+.post-content li > ol {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* 핵심 포인트·주의 콜아웃·인용구 */
+.post-content blockquote {
+  margin: 26px 0;
+  padding: 16px 20px;
+  border-left: 3.5px solid #2563eb;
+  background-color: #f8fafc;
+  color: #334155;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* 이미지 및 캡션 (<figure> / <figcaption>) */
+.post-content figure {
+  margin: 26px 0 30px;
+  padding: 0;
+  text-align: center;
+}
+
+.post-content figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.post-content figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+/* 이미지가 아직 없는 티스토리 수동 첨부 안내 박스 */
+.post-content figure:not(:has(img)) {
+  padding: 16px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.post-content figure:not(:has(img)) figcaption {
+  margin-top: 0;
+  color: #475569;
+}
+
+/* 단독 이미지 안전 규칙 */
+.post-content > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* 인라인 코드 */
+.post-content :not(pre) > code {
+  padding: 2px 6px;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.87em;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border-radius: 4px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 코드 블록 */
+.post-content pre {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-content pre code {
+  display: block;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: none;
+  padding: 0;
+  color: inherit;
+  white-space: pre;
+  word-break: normal;
+}
+
+/* 표 */
+.post-content table {
+  width: 100%;
+  margin: 26px 0;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.post-content th,
+.post-content td {
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-content th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.post-content tbody tr:nth-child(even) {
+  background-color: #fcfdff;
+}
+
+/* 구분선 */
+.post-content hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* 본문 최하단 제휴 광고 영역 */
+.post-content .ad-box {
+  margin-top: 48px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+}
+
+.post-content .ad-box p {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.post-content .ad-box p:last-child {
+  margin-bottom: 0;
+}
+
+.post-content .ad-box a {
+  display: inline-block;
+  margin: 4px 12px 6px 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-decoration: none;
+  vertical-align: top;
+}
+
+.post-content .ad-box a:hover {
+  text-decoration: underline;
+}
+
+.post-content .ad-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 600px) {
+  #post-title {
+    margin: 24px auto 14px;
+    padding: 0 16px;
+    font-size: 1.5rem;
+  }
+
+  .post-content {
+    padding: 4px 16px 40px;
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+
+  .post-content h2 {
+    margin: 40px 0 14px;
+    font-size: 1.3rem;
+  }
+
+  .post-content h3 {
+    margin: 28px 0 10px;
+    font-size: 1.08rem;
+  }
+
+  .post-content nav {
+    margin: 22px 0 28px;
+    padding: 14px 16px;
+  }
+
+  .post-content ul,
+  .post-content ol {
+    padding-left: 20px;
+  }
+
+  .post-content blockquote {
+    padding: 14px 16px;
+  }
+
+  .post-content pre {
+    padding: 14px 16px;
+    font-size: 0.82rem;
+  }
+
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.88rem;
+  }
+
+  .post-content th,
+  .post-content td {
+    min-width: 110px;
+    padding: 9px 11px;
+  }
+}
+</style>
+<article class="post-content">
+<p>이 문서는 티스토리 블로그 단일 디자인 시스템의 모든 허용 요소를 한눈에 확인하기 위한 프리뷰입니다. 본문 폭, 문단 호흡, 목차 카드, 콜아웃, 표, 코드 블록, 이미지 캡션, 모바일 반응형 레이아웃이 일관된 규칙으로 동작합니다.</p>
+<nav aria-label="목차">
+<p><strong>목차</strong></p>
+<ol>
+<li><a href="#preview-section-1">문단 리듬과 목록 표현</a></li>
+<li><a href="#preview-section-2">표와 코드 블록 가독성</a></li>
+<li><a href="#preview-section-3">이미지와 수동 첨부 안내</a></li>
+</ol>
+</nav>
+<h2 id="preview-section-1">문단 리듬과 목록 표현</h2>
+<p>한 문단은 <strong>2~3문장(120~180자)</strong> 안팎으로 호흡을 맞추면 모바일 화면에서도 눈이 피로하지 않습니다. 핵심 개념을 굵게 강조하고 <code>inlineCode()</code>로 식별자를 구분하면 훑어보기에도 편합니다.</p>
+<ul>
+<li><strong>명확한 계층</strong>: <code>h2</code>와 <code>h3</code>로 글의 큰 흐름과 세부 단계를 구분합니다.</li>
+<li><strong>시각적 전환</strong>: 문단이 길어질 때 목록이나 표, 콜아웃으로 호흡을 환기합니다.</li>
+</ul>
+<blockquote>
+<p><strong>핵심 포인트</strong> — 인용구 블록은 주의사항, 핵심 요약, 원문 인용에만 사용합니다. 이미지 안내는 <code>figure</code>와 <code>figcaption</code>으로 분리해 역할이 섞이지 않게 합니다.</p>
+</blockquote>
+<h2 id="preview-section-2">표와 코드 블록 가독성</h2>
+<h3>비교 표 예시</h3>
+<table>
+<thead>
+<tr>
+<th>요소</th>
+<th>용도</th>
+<th>모바일 대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nav</code></td>
+<td>글의 흐름을 미리 보여주는 목차 카드</td>
+<td>여백 자동 축소</td>
+</tr>
+<tr>
+<td><code>figure</code></td>
+<td>이미지·캡션 및 티스토리 첨부 안내</td>
+<td>폭 100% 자동 맞춤</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>항목 비교·사양 요약</td>
+<td>가로 스크롤 자동 지원</td>
+</tr>
+</tbody>
+</table>
+<h3>코드 블록 예시</h3>
+<pre><code class="language-bash">python3 tests/validate_html.py post/example.html --type tutorial --notion-pages 1</code></pre>
+<h2 id="preview-section-3">이미지와 수동 첨부 안내</h2>
+<!-- 이미지 삽입: example-guide.png -->
+<figure>
+<figcaption>이미지 삽입 안내 — example-guide.png: 티스토리 업로드 전 수동 첨부 위치를 표시하는 카드 스타일 예시입니다.</figcaption>
+</figure>
+<hr>
+<p>마지막 문단에서는 핵심 내용을 짧게 정리하며 독자가 바로 실행할 수 있는 다음 단계를 안내합니다.</p>
+<aside class="ad-box" aria-label="제휴 광고">
+<p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<a href="https://example.com" target="_blank" rel="noopener sponsored">관련 추천 도서 또는 장비 링크 예시</a>
+</aside>
+</article>
+</body>
+</html>
